@@ -1,0 +1,86 @@
+{
+  "H1_delay_chain": {
+    "n_first": 1736,
+    "n_3plus": 4678,
+    "mean_first": 5.960829493087558,
+    "mean_3plus": 8.280034202650706,
+    "diff_min": 2.319204709563148,
+    "ci95": [
+      1.4923837342235546,
+      3.146025684902741
+    ],
+    "t": 5.497733325980001,
+    "p": 4.133154438338492e-08,
+    "mannwhitney_p": 2.042707944020338e-06,
+    "median_first": 1.0,
+    "median_3plus": 2.0,
+    "no_weather_diff": 2.656468204878427,
+    "no_weather_p": 1.5437345190722642e-11,
+    "reject_H0": true
+  },
+  "H2_tight_turnaround": {
+    "n_tight": 3264,
+    "n_loose": 2988,
+    "share_delayed_tight": 0.22303921568627452,
+    "share_delayed_loose": 0.17771084337349397,
+    "diff_pp": 4.532837231278056,
+    "chi2": 19.929787362971652,
+    "dof": 1,
+    "p": 8.033880731615636e-06,
+    "cramers_v": 0.05646012663276324,
+    "reject_H0": true
+  },
+  "cleaning": {
+    "n_raw": 8367,
+    "n_dup": 164,
+    "n_bad": 53,
+    "n_clean": 8150,
+    "miss_weather": 245,
+    "miss_turn": 162,
+    "early": 2877,
+    "min_delay": -6.0,
+    "max_delay": 234.0
+  },
+  "otp": {
+    "all": 0.8100613496932515,
+    "jun_aug": 0.8574705111402359
+  },
+  "by_rotation": [
+    {
+      "rotation_no": 1,
+      "n": 1736,
+      "mean_delay": 5.961,
+      "share_delayed": 0.145
+    },
+    {
+      "rotation_no": 2,
+      "n": 1736,
+      "mean_delay": 7.813,
+      "share_delayed": 0.192
+    },
+    {
+      "rotation_no": 3,
+      "n": 1738,
+      "mean_delay": 8.213,
+      "share_delayed": 0.203
+    },
+    {
+      "rotation_no": 4,
+      "n": 1736,
+      "mean_delay": 8.082,
+      "share_delayed": 0.203
+    },
+    {
+      "rotation_no": 5,
+      "n": 968,
+      "mean_delay": 8.529,
+      "share_delayed": 0.21
+    },
+    {
+      "rotation_no": 6,
+      "n": 236,
+      "mean_delay": 9.208,
+      "share_delayed": 0.233
+    }
+  ]
+}

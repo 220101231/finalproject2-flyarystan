@@ -1,0 +1,62 @@
+1. Raw rows: 8367
+2. Exact duplicate rows removed: 164 (flight_id duplicated afterwards: 0)
+3. Dates unified to ISO; unparsed dates: 0
+4. Route text normalised (upper case, one dash); equals origin-destination for every row
+5. 'NN min' text turned into numbers (units: minutes everywhere)
+6. Target codes -999 (no data) and 1440 (typo = whole day) set to missing and rows dropped: 53
+   Real long delays kept: max delay = 234 min; flights >180 min late = 3 (weather/rotation chains are plausible, so kept; median-based check added)
+   Early departures (negative delay) kept: 2877, min = -6 min (departing early is a valid value)
+7. Missing weather_flag: 245 rows. Kept as missing (not guessed). Used only in the robustness check.
+8. Missing planned_turnaround for rotation>1: 162 rows. Kept in file, excluded from hypothesis 2 only.
+9. First flights of the day (rotation 1) have no previous flight: prev_arr_delay and planned_turnaround are structurally missing (kept as empty, not 0).
+10. Clean rows: 8150, columns: 19; OTP (<=15 min) all = 0.810; Jun-Aug = 0.857
+
+RESULTS
+{
+ "H1_delay_chain": {
+  "n_first": 1736,
+  "n_3plus": 4678,
+  "mean_first": 5.960829493087558,
+  "mean_3plus": 8.280034202650706,
+  "diff_min": 2.319204709563148,
+  "ci95": [
+   1.4923837342235546,
+   3.146025684902741
+  ],
+  "t": 5.497733325980001,
+  "p": 4.133154438338492e-08,
+  "mannwhitney_p": 2.042707944020338e-06,
+  "median_first": 1.0,
+  "median_3plus": 2.0,
+  "no_weather_diff": 2.656468204878427,
+  "no_weather_p": 1.5437345190722642e-11,
+  "reject_H0": true
+ },
+ "H2_tight_turnaround": {
+  "n_tight": 3264,
+  "n_loose": 2988,
+  "share_delayed_tight": 0.22303921568627452,
+  "share_delayed_loose": 0.17771084337349397,
+  "diff_pp": 4.532837231278056,
+  "chi2": 19.929787362971652,
+  "dof": 1,
+  "p": 8.033880731615636e-06,
+  "cramers_v": 0.05646012663276324,
+  "reject_H0": true
+ },
+ "cleaning": {
+  "n_raw": 8367,
+  "n_dup": 164,
+  "n_bad": 53,
+  "n_clean": 8150,
+  "miss_weather": 245,
+  "miss_turn": 162,
+  "early": 2877,
+  "min_delay": -6.0,
+  "max_delay": 234.0
+ },
+ "otp": {
+  "all": 0.8100613496932515,
+  "jun_aug": 0.8574705111402359
+ }
+}
